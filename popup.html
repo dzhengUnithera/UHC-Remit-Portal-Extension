@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>UHC Claim PDFs</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main>
+      <h1>UHC Claim PDFs</h1>
+
+      <label class="field">
+        <span>Optional exported CSV</span>
+        <input id="csvFile" type="file" accept=".csv,text/csv">
+      </label>
+
+      <label class="field">
+        <span>Max pages</span>
+        <input id="maxPages" type="number" min="1" value="100">
+      </label>
+
+      <label class="field">
+        <span>Wait after claim opens, ms</span>
+        <input id="delayAfterClaimOpenMs" type="number" min="0" step="500" value="10000">
+      </label>
+
+      <label class="field">
+        <span>Wait after PDF click, ms</span>
+        <input id="delayAfterPdfMs" type="number" min="500" step="250" value="10000">
+      </label>
+
+      <label class="field">
+        <span>Wait after results return, ms</span>
+        <input id="delayAfterResultsReturnMs" type="number" min="0" step="500" value="10000">
+      </label>
+
+      <div class="actions">
+        <button id="startButton" type="button">Start</button>
+        <button id="stopButton" type="button">Stop</button>
+        <button id="refreshButton" type="button">Refresh</button>
+      </div>
+
+      <section class="status">
+        <div id="message">Idle.</div>
+        <dl>
+          <div>
+            <dt>Page</dt>
+            <dd id="pageValue">-</dd>
+          </div>
+          <div>
+            <dt>Total rows</dt>
+            <dd id="totalValue">0</dd>
+          </div>
+          <div>
+            <dt>Rows seen</dt>
+            <dd id="seenValue">0</dd>
+          </div>
+          <div>
+            <dt>PDFs clicked</dt>
+            <dd id="pdfValue">0</dd>
+          </div>
+          <div>
+            <dt>Skipped</dt>
+            <dd id="skippedValue">0</dd>
+          </div>
+          <div>
+            <dt>Errors</dt>
+            <dd id="errorsValue">0</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section>
+        <h2>Current Rows</h2>
+        <pre id="rowsOutput">No rows read yet.</pre>
+      </section>
+
+      <section>
+        <h2>Log</h2>
+        <pre id="logOutput">No run yet.</pre>
+      </section>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

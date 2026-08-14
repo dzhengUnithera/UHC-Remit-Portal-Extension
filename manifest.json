@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "UHC Claim PDF Runner",
+  "version": "1.0.15",
+  "description": "Walk UHC claim results, open linked claims, generate reference PDFs, and rename downloads by claim number.",
+  "permissions": [
+    "activeTab",
+    "downloads",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://secure.uhcprovider.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "UHC Claim PDFs"
+  }
+}
